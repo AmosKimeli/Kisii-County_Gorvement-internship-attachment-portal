@@ -1,0 +1,60 @@
+/* Navbar.css */
+
+:root {
+  --stone-card: #f5f3ee;
+  --basalt-900: #2b2a26;
+  --basalt-400: #948c7c;
+  --groove: #cfc9bc;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.navbar {
+  background: var(--stone-card);
+  border-bottom: 1px solid var(--groove);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar__user {
+  text-align: right;
+}
+
+.navbar__name {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--basalt-900);
+  margin: 0;
+}
+
+.navbar__role {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--basalt-400);
+  text-transform: capitalize;
+  margin: 0.1rem 0 0;
+}
+
+.navbar__logout {
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  color: var(--basalt-400);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navbar__logout:hover {
+  background: #fbe9e7;
+  color: #b3392c;
+}

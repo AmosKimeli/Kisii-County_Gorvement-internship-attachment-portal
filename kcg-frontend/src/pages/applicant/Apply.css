@@ -1,0 +1,216 @@
+/* Apply.css
+   Continues the carved-soapstone system from Dashboard.css / Sidebar.css.
+   Adds one new accent, --clay-600, for required-field marks and errors —
+   a muted oxide red in the same family as the existing ochre/moss accents.
+*/
+
+:root {
+  --stone-bg: #e7e4dd;
+  --stone-card: #f5f3ee;
+  --basalt-900: #2b2a26;
+  --basalt-600: #625e54;
+  --basalt-400: #948c7c;
+  --groove: #cfc9bc;
+  --moss-700: #2f5233;
+  --clay-600: #8a4a37;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.apply-card {
+  background: var(--stone-card);
+  border: 1px solid var(--groove);
+  border-radius: 0.75rem;
+  padding: 1.75rem 2rem;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.apply-card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--basalt-900);
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--groove);
+}
+
+.apply-notice {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clay-600);
+  margin-bottom: 1.25rem;
+}
+
+.apply-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .apply-grid { grid-template-columns: 1fr; }
+}
+
+.apply-field label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--basalt-900);
+  margin-bottom: 0.5rem;
+}
+
+.apply-required {
+  color: var(--clay-600);
+  margin-left: 2px;
+}
+
+.apply-field input[type="text"],
+.apply-field select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--basalt-900);
+  background: var(--stone-bg);
+  border: 1px solid var(--groove);
+  border-radius: 0.4rem;
+}
+
+.apply-field input:focus,
+.apply-field select:focus {
+  outline: none;
+  border-color: var(--moss-700);
+  box-shadow: 0 0 0 3px rgba(47, 82, 51, 0.15);
+}
+
+.apply-file {
+  display: flex;
+  align-items: center;
+  background: var(--stone-bg);
+  border: 1px solid var(--groove);
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+
+.apply-file__btn {
+  flex-shrink: 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--stone-card);
+  background: var(--moss-700);
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.apply-file__btn:hover {
+  background: #26421f;
+}
+
+.apply-file__name {
+  flex: 1;
+  padding: 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--basalt-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apply-file--filled .apply-file__name {
+  color: var(--moss-700);
+}
+
+.apply-error {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--clay-600);
+  margin: 0.35rem 0 0;
+}
+
+/* ---- confirm step ---- */
+.apply-summary {
+  margin-bottom: 1.5rem;
+}
+
+.apply-summary__heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--moss-700);
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--groove);
+}
+
+.apply-summary__row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--basalt-600);
+  border-bottom: 1px solid var(--stone-bg);
+}
+
+.apply-summary__row strong {
+  color: var(--basalt-900);
+  font-weight: 600;
+}
+
+/* ---- actions ---- */
+.apply-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--groove);
+}
+
+.apply-btn {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.apply-btn--primary {
+  background: var(--moss-700);
+  color: var(--stone-card);
+  border: none;
+}
+
+.apply-btn--primary:hover {
+  background: #26421f;
+}
+
+.apply-btn--primary:disabled {
+  background: var(--basalt-400);
+  cursor: not-allowed;
+}
+
+.apply-btn--secondary {
+  background: transparent;
+  color: var(--basalt-600);
+  border: 1px solid var(--groove);
+}
+
+.apply-btn--secondary:hover:not(:disabled) {
+  border-color: var(--moss-700);
+  color: var(--moss-700);
+}
+
+.apply-btn--secondary:disabled {
+  color: var(--basalt-400);
+  cursor: not-allowed;
+}

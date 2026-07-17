@@ -1,0 +1,75 @@
+/* ApplicationCard.css */
+
+:root {
+  --stone-card: #f5f3ee;
+  --basalt-900: #2b2a26;
+  --basalt-600: #625e54;
+  --basalt-400: #948c7c;
+  --groove: #cfc9bc;
+  --moss-700: #2f5233;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.application-card {
+  background: var(--stone-card);
+  border: 1px solid var(--groove);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.application-card:hover {
+  box-shadow: 0 4px 14px rgba(43, 42, 38, 0.1);
+  transform: translateY(-1px);
+}
+
+.application-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.application-card__title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--basalt-900);
+  margin: 0;
+}
+
+.application-card__department {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--basalt-600);
+  margin: 0.15rem 0 0;
+}
+
+.application-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--groove);
+}
+
+.application-card__date {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--basalt-400);
+}
+
+.application-card__link {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--moss-700);
+  text-decoration: none;
+}
+
+.application-card__link:hover {
+  text-decoration: underline;
+}

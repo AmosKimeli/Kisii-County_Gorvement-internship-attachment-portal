@@ -1,0 +1,126 @@
+/* BrowseOpportunities.css
+   Continues the carved-soapstone system from Dashboard.css / Sidebar.css.
+*/
+
+:root {
+  --stone-bg: #e7e4dd;
+  --stone-card: #f5f3ee;
+  --basalt-900: #2b2a26;
+  --basalt-600: #625e54;
+  --basalt-400: #948c7c;
+  --groove: #cfc9bc;
+  --moss-700: #2f5233;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.browse-header {
+  margin-bottom: 1.5rem;
+}
+
+.browse-header__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--basalt-900);
+  margin: 0;
+}
+
+.browse-header__subtitle {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--basalt-600);
+  margin: 0.25rem 0 0;
+}
+
+/* ---- filters ---- */
+.browse-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .browse-filters {
+    flex-direction: row;
+  }
+}
+
+.browse-filters__search {
+  position: relative;
+  flex: 1;
+}
+
+.browse-filters__search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--basalt-400);
+}
+
+.browse-filters__search-input {
+  width: 100%;
+  padding: 0.65rem 1rem 0.65rem 2.5rem;
+  border: 1px solid var(--groove);
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--basalt-900);
+  background: var(--stone-card);
+}
+
+.browse-filters__search-input:focus,
+.browse-filters__select:focus {
+  outline: none;
+  border-color: var(--moss-700);
+  box-shadow: 0 0 0 3px rgba(47, 82, 51, 0.15);
+}
+
+.browse-filters__select {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--groove);
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--basalt-900);
+  background: var(--stone-card);
+}
+
+/* ---- grid ---- */
+.browse-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .browse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---- status states ---- */
+.browse-status {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--basalt-400);
+}
+
+.browse-empty {
+  background: var(--stone-card);
+  border: 1px solid var(--groove);
+  border-radius: 0.75rem;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.browse-empty p {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--basalt-600);
+  margin: 0;
+}

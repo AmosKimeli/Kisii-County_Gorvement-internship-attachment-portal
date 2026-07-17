@@ -1,0 +1,259 @@
+/* Login.css
+   Same carved-soapstone design language as Register.css, so the two
+   auth screens read as one continuous portal.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap");
+
+.login-page {
+  --stone-bg: #e7e4dd;
+  --stone-card: #f5f3ee;
+  --basalt-900: #2b2a26;
+  --basalt-600: #625e54;
+  --groove: #cfc9bc;
+  --groove-light: #ffffff;
+  --moss-700: #2f5233;
+  --moss-900: #1f3823;
+  --moss-tint: rgba(47, 82, 51, 0.1);
+  --ochre-500: #a8793c;
+  --error-600: #a13d2c;
+  --error-bg: #f6e9e5;
+  --error-border: #e3c3ba;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background:#F0F7FF;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(43, 42, 38, 0.03) 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(43, 42, 38, 0.03) 0, transparent 45%);
+  font-family: var(--font-body);
+  color: var(--basalt-900);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 26rem;
+  background: var(--stone-card);
+  border-radius: 0.75rem;
+  padding: 2.5rem 2rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 18px 40px -20px rgba(43, 42, 38, 0.35),
+    0 2px 6px rgba(43, 42, 38, 0.08);
+  border: 1px solid var(--groove);
+}
+
+.login-card__header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.login-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss-700);
+  margin-bottom: 0.85rem;
+}
+
+.login-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.4rem;
+  color: var(--basalt-900);
+}
+
+.login-subtitle {
+  font-size: 0.875rem;
+  color: var(--basalt-600);
+  margin: 0;
+}
+
+.login-divider {
+  width: 2.5rem;
+  height: 2px;
+  margin: 1.5rem auto 0;
+  background: var(--moss-700);
+  border-radius: 1px;
+  opacity: 0.5;
+}
+
+/* ---- inline error, styled like a hairline crack rather than a
+   generic alert banner ---- */
+.login-error {
+  margin-bottom: 1.1rem;
+  font-size: 0.8125rem;
+  color: var(--error-600);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.85rem;
+}
+
+/* ---- form (shared naming with Register.css by design; if both
+   files load on the same page at once, scope one of them further) ---- */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--basalt-600);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--basalt-900);
+  background: var(--stone-bg);
+  border: 1px solid var(--groove);
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 2px 3px rgba(43, 42, 38, 0.12),
+    inset 0 -1px 0 var(--groove-light);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: #a39c8c;
+}
+
+.form-input:hover {
+  border-color: #bdb4a1;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--moss-700);
+  box-shadow:
+    inset 0 2px 3px rgba(43, 42, 38, 0.12),
+    0 0 0 3px var(--moss-tint);
+}
+
+.login-submit {
+  margin-top: 0.4rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #f5f3ee;
+  background: var(--moss);
+  border: 1px solid var(--moss-900);
+  border-radius: 0.5rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 1px 2px rgba(43, 42, 38, 0.2);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: var(--moss-900);
+}
+
+.login-submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.login-submit:focus-visible {
+  outline: 2px solid var(--ochre-500);
+  outline-offset: 2px;
+}
+
+.login-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.login-footer {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--basalt-600);
+  margin: 1.75rem 0 0;
+}
+
+.login-footer__link {
+  color: var(--moss-700);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-footer__link:hover {
+  text-decoration: underline;
+}
+
+.login-footer__link:focus-visible {
+  outline: 2px solid var(--ochre-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field .form-input {
+  width: 100%;
+  padding-right: 2.5rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  color: var(--color-basalt-500, #6b6863);
+}
+
+.password-toggle:hover {
+  color: var(--color-ochre-400, #c9862f);
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 2rem 1.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .login-title {
+    font-size: 1.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-input,
+  .login-submit {
+    transition: none;
+  }
+}
